@@ -1,0 +1,394 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0BBE226953189B6084FD6268 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79574CDBA10200E988CD3F5A /* LibraryStore.swift */; };
+		1FA306835D2AA71F9E428719 /* StarterPack in Resources */ = {isa = PBXBuildFile; fileRef = 25A1E095FC33AED9FD27150E /* StarterPack */; };
+		4C29D7D0F2090708651935D2 /* LofiNightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85EE3C54C9FE80C1ED13DA0A /* LofiNightApp.swift */; };
+		7CF215F08C1393642293DBC9 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6BB76E181693F856D295A60 /* LibraryView.swift */; };
+		A092F38CC2E1C2FE48E5CA95 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B948F1802202C8BF06426365 /* Assets.xcassets */; };
+		F907FED1B2E09E421FBF1036 /* WallpaperEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2943F91C0132E8B6E469EA50 /* WallpaperEngine.swift */; };
+		F9C4FF38A70CF7DDE89A97CE /* LofiCore in Frameworks */ = {isa = PBXBuildFile; productRef = B289C9552B5D60ED3A70D2C0 /* LofiCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		25A1E095FC33AED9FD27150E /* StarterPack */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StarterPack; path = Resources/StarterPack; sourceTree = SOURCE_ROOT; };
+		28F9732842BC557DD3E4C293 /* LofiNight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LofiNight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2943F91C0132E8B6E469EA50 /* WallpaperEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperEngine.swift; sourceTree = "<group>"; };
+		420327EFB9A90A1A5BDC4787 /* LofiCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LofiCore; path = Packages/LofiCore; sourceTree = SOURCE_ROOT; };
+		79574CDBA10200E988CD3F5A /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+		85EE3C54C9FE80C1ED13DA0A /* LofiNightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LofiNightApp.swift; sourceTree = "<group>"; };
+		B948F1802202C8BF06426365 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E6BB76E181693F856D295A60 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1C5FCDD9549C9A1AA2614B8A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9C4FF38A70CF7DDE89A97CE /* LofiCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1DED821E926ECE857B4C0C8D /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				420327EFB9A90A1A5BDC4787 /* LofiCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		93FED1978EEADE1A91F38703 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				28F9732842BC557DD3E4C293 /* LofiNight.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		96A57CE583090B8513F57A2E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B948F1802202C8BF06426365 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D26DED60E650B60C8C53D56B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				85EE3C54C9FE80C1ED13DA0A /* LofiNightApp.swift */,
+				DF58C4C0A4BBB814B63EFC6F /* Core */,
+				DB28E2F23B907B85A0942CC9 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DB28E2F23B907B85A0942CC9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E6BB76E181693F856D295A60 /* LibraryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DF58C4C0A4BBB814B63EFC6F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				79574CDBA10200E988CD3F5A /* LibraryStore.swift */,
+				2943F91C0132E8B6E469EA50 /* WallpaperEngine.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DFF16D3A0AF78B10B06C620E = {
+			isa = PBXGroup;
+			children = (
+				25A1E095FC33AED9FD27150E /* StarterPack */,
+				D26DED60E650B60C8C53D56B /* App */,
+				1DED821E926ECE857B4C0C8D /* Packages */,
+				96A57CE583090B8513F57A2E /* Resources */,
+				93FED1978EEADE1A91F38703 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		973771D35AFE22510E374C77 /* LofiNight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C37C573DFC09A2605A8EF89 /* Build configuration list for PBXNativeTarget "LofiNight" */;
+			buildPhases = (
+				CB5FB4B777FCE8DDA47763CB /* Sources */,
+				EF7E531AF269FDB6999195AF /* Resources */,
+				1C5FCDD9549C9A1AA2614B8A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LofiNight;
+			packageProductDependencies = (
+				B289C9552B5D60ED3A70D2C0 /* LofiCore */,
+			);
+			productName = LofiNight;
+			productReference = 28F9732842BC557DD3E4C293 /* LofiNight.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		04559AC66B393134DDE8D714 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					973771D35AFE22510E374C77 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = BFACF86966EF0E90BB00FD89 /* Build configuration list for PBXProject "LofiNight" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DFF16D3A0AF78B10B06C620E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9DF4F52541B15BB3B3CE718E /* XCLocalSwiftPackageReference "Packages/LofiCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 93FED1978EEADE1A91F38703 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				973771D35AFE22510E374C77 /* LofiNight */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EF7E531AF269FDB6999195AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A092F38CC2E1C2FE48E5CA95 /* Assets.xcassets in Resources */,
+				1FA306835D2AA71F9E428719 /* StarterPack in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CB5FB4B777FCE8DDA47763CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BBE226953189B6084FD6268 /* LibraryStore.swift in Sources */,
+				7CF215F08C1393642293DBC9 /* LibraryView.swift in Sources */,
+				4C29D7D0F2090708651935D2 /* LofiNightApp.swift in Sources */,
+				F907FED1B2E09E421FBF1036 /* WallpaperEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		19F1C4F259318F264D2315F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C909284D37304E0BE9EB3CE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.lofinight.desktop;
+				PRODUCT_NAME = "Lo-fi Night";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DDCDA941167715B9D94851E5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.lofinight.desktop;
+				PRODUCT_NAME = "Lo-fi Night";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F912AB5646EBCB4037943614 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C37C573DFC09A2605A8EF89 /* Build configuration list for PBXNativeTarget "LofiNight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C909284D37304E0BE9EB3CE5 /* Debug */,
+				DDCDA941167715B9D94851E5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BFACF86966EF0E90BB00FD89 /* Build configuration list for PBXProject "LofiNight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19F1C4F259318F264D2315F1 /* Debug */,
+				F912AB5646EBCB4037943614 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9DF4F52541B15BB3B3CE718E /* XCLocalSwiftPackageReference "Packages/LofiCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LofiCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B289C9552B5D60ED3A70D2C0 /* LofiCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LofiCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 04559AC66B393134DDE8D714 /* Project object */;
+}

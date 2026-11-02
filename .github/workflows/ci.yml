@@ -1,0 +1,15 @@
+name: Native app checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify starter provenance and assets
+        run: python3 scripts/verify-starter-pack.py
+      - name: Test core
+        run: swift test --package-path Packages/LofiCore
+      - name: Build unsigned Apple silicon app
+        run: xcodebuild -project LofiNight.xcodeproj -scheme LofiNight -configuration Release -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build

@@ -1,0 +1,57 @@
+name: LofiNight
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+packages:
+  LofiCore:
+    path: Packages/LofiCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    GENERATE_INFOPLIST_FILE: NO
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  LofiNight:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Resources/StarterPack
+        type: folder
+        buildPhase: resources
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Lo-fi Night
+        CFBundleName: Lo-fi Night
+        CFBundleIdentifier: app.lofinight.desktop
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "14.0"
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.lifestyle
+        NSHighResolutionCapable: true
+        NSSupportsAutomaticGraphicsSwitching: true
+        NSHumanReadableCopyright: "Lo-fi Night contributors"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.lofinight.desktop
+        PRODUCT_NAME: Lo-fi Night
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - package: LofiCore
+schemes:
+  LofiNight:
+    build:
+      targets:
+        LofiNight: all

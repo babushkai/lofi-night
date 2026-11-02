@@ -1,0 +1,14 @@
+CC0 1.0 Universal
+
+The three original starter animations and their posters (Midnight Kissaten,
+Last Train Home, Rain at the Window) are dedicated to the public domain under
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Created entirely from original vector drawing and animation code in
+scripts/GenerateStarterPack.swift. No third-party artwork, footage, music,
+font files or textures are included. System fonts are rasterized into the art.
+The scenes depict imagined Japanese city nights, not real locations.
+
+To the extent possible under law, Lo-fi Night contributors waive all copyright
+and related or neighboring rights to these starter video and poster assets.
+The assets are provided without warranty. App source is licensed separately.
