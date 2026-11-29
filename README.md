@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌙 Lo-fi Night
+# 🌙 Tokyo Lo-fi Night
 
 ### Turn your Mac desktop into a rainy Tokyo night.
 
@@ -21,7 +21,7 @@
 
 ---
 
-## ✨ Why Lo-fi Night?
+## ✨ Why Tokyo Lo-fi Night?
 
 Static wallpapers get boring. Most live-wallpaper apps are heavy, ad-filled or
 quietly phoning home. Lo-fi Night is a **tiny native menu-bar app** that does one
