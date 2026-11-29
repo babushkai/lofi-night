@@ -21,7 +21,7 @@ struct LibraryView: View {
             Divider().overlay(.white.opacity(0.06))
             Group {
                 if CommandLine.arguments.contains("--render-preview") {
-                    pageContent.frame(maxHeight: .infinity, alignment: .top).clipped()
+                    Color.clear.overlay(alignment: .top) { pageContent }.clipped()
                 } else { ScrollView { pageContent } }
             }.background(ink)
         }
