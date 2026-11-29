@@ -9,7 +9,6 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     let store: LibraryStore
     @Published var engine: WallpaperEngine?
     @Published var loginEnabled = false
-    @Published var previewScene: LofiCore.Scene?
     private var libraryWindow: NSWindow?
     private let uiTest: Bool
     override init() {
@@ -113,7 +112,6 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
             if SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
         } catch { store.errorMessage = error.localizedDescription; loginEnabled = SMAppService.mainApp.status == .enabled }
     }
-    func preview(_ scene: LofiCore.Scene) { previewScene = scene; openLibrary() }
     var playbackStatus: String { engine?.status ?? "Preview mode · desktop unchanged" }
 }
 

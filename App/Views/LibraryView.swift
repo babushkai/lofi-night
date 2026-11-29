@@ -1,5 +1,4 @@
 import SwiftUI
-import AVKit
 import CoreImage
 import LofiCore
 
@@ -45,9 +44,6 @@ struct LibraryView: View {
             TextField("Scene name", text: $newTitle)
             Button("Save") { if let scene = renaming { store.rename(scene, title: newTitle) }; renaming = nil }
             Button("Cancel", role: .cancel) { renaming = nil }
-        }
-        .sheet(item: $controller.previewScene) { scene in
-            PreviewView(scene: scene, url: store.asset(scene.movie))
         }
     }
     private var pageContent: some View {
@@ -138,7 +134,7 @@ struct LibraryView: View {
         }
         if let selected = store.selected {
             ZStack(alignment: .bottomLeading) {
-                Poster(url: store.asset(selected.poster)).frame(height: 260).clipped()
+                Poster(url: store.asset(selected.poster)).frame(height: 260).clipped().id(selected.id).transition(.opacity)
                 LinearGradient(colors: [.clear, ink.opacity(0.35), ink.opacity(0.92)], startPoint: .top, endPoint: .bottom)
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 7) {
@@ -150,8 +146,6 @@ struct LibraryView: View {
                             .font(.system(size: 11)).foregroundStyle(.white.opacity(0.65))
                     }
                     Spacer()
-                    Button { controller.preview(selected) } label: { Image(systemName: "play.fill").padding(8) }
-                        .buttonStyle(GlassButtonStyle()).help("Preview video")
                     Button("Apply to desktop") { store.select(selected) }.buttonStyle(LanternButtonStyle()).disabled(!store.canWrite)
                 }.padding(24)
             }.frame(height: 260).clipShape(RoundedRectangle(cornerRadius: 18))
@@ -182,7 +176,7 @@ struct LibraryView: View {
     }
     private func sceneCard(_ scene: LofiCore.Scene) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Button { controller.preview(scene) } label: {
+            Button { withAnimation(.easeInOut(duration: 0.45)) { store.select(scene) } } label: {
                 ZStack(alignment: .topTrailing) {
                     Poster(url: store.asset(scene.poster)).aspectRatio(16 / 9, contentMode: .fit).clipped()
                     if scene.id == store.selected?.id {
@@ -192,7 +186,7 @@ struct LibraryView: View {
                 }.clipShape(RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(scene.id == store.selected?.id ? lantern.opacity(0.85) : hairline, lineWidth: scene.id == store.selected?.id ? 1.5 : 1))
                     .shadow(color: scene.id == store.selected?.id ? lantern.opacity(0.35) : .black.opacity(0.35), radius: scene.id == store.selected?.id ? 14 : 8, y: 4)
-            }.buttonStyle(.plain).disabled(!store.canWrite)
+            }.buttonStyle(.plain).disabled(!store.canWrite).help("Set as your desktop")
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(scene.title).font(mincho(13, .medium)).lineLimit(1)
@@ -204,7 +198,6 @@ struct LibraryView: View {
                     Image(systemName: "ellipsis").foregroundStyle(muted)
                 } else { Menu {
                     Button("Apply to desktop") { store.select(scene) }
-                    Button("Preview") { controller.preview(scene) }
                     Button("Rename…") { renaming = scene; newTitle = scene.title }
                     Button("Move earlier") { store.move(scene, offset: -1) }
                     Button("Move later") { store.move(scene, offset: 1) }
@@ -292,20 +285,6 @@ private struct Poster: View {
     }
 }
 
-private struct PreviewView: View {
-    let scene: LofiCore.Scene
-    @State private var player: AVPlayer
-    @Environment(\.dismiss) private var dismiss
-    init(scene: LofiCore.Scene, url: URL) { self.scene = scene; _player = State(initialValue: AVPlayer(url: url)) }
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack { Text(scene.title).font(.headline); Spacer(); Button("Done") { dismiss() } }
-            VideoPlayer(player: player).frame(width: 800, height: 450)
-            if let attribution = scene.attribution { Text("\(attribution.author) · \(attribution.license)").font(.caption).foregroundStyle(.secondary) }
-        }.padding(20).onAppear { player.isMuted = true; player.play() }.onDisappear { player.pause(); player.replaceCurrentItem(with: nil) }
-    }
-}
-
 private struct NightToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
@@ -329,7 +308,7 @@ private struct NightBackdrop: View {
     var body: some View {
         ZStack {
             ink
-            if let poster { Poster(url: poster).blur(radius: 80).scaleEffect(1.3).opacity(0.55) }
+            if let poster { Poster(url: poster).blur(radius: 80).scaleEffect(1.3).opacity(0.55).id(poster).transition(.opacity) }
             LinearGradient(colors: [ink.opacity(0.55), ink.opacity(0.88), ink.opacity(0.96)], startPoint: .top, endPoint: .bottom)
             RadialGradient(colors: [lantern.opacity(0.10), .clear], center: .topTrailing, startRadius: 0, endRadius: 700)
             RadialGradient(colors: [neon.opacity(0.07), .clear], center: .bottomLeading, startRadius: 0, endRadius: 650)
