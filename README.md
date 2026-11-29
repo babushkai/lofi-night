@@ -1,102 +1,143 @@
-# Lo-fi Night
+<div align="center">
 
-A native Mac menu-bar app for quiet, animated Japanese city nights. Built with
-SwiftUI, AppKit and AVFoundation. Apple silicon · macOS 14 or later.
+# 🌙 Lo-fi Night
 
-Bring your own MP4/MOV collection or start with three original, redistributable
-CC0 animations. All playback and library management stay on your Mac.
+### Turn your Mac desktop into a rainy Tokyo night.
 
-## Features
+**Animated lo-fi city wallpapers for macOS. Neon alleys, late trains and rain on the window, playing quietly behind your work.**
 
-- Preview and apply videos, generate posters, rename and reorder your playlist.
-- Rotate once per local day or laptop lid reopening, with duplicate-wake protection.
-- Muted animation on the built-in display; matching stills on external displays.
-- Pause while hidden, asleep, lid closed, in Low Power Mode, or in selected apps.
-- Optional login startup; restore previous wallpaper from the menu bar or on quit.
-- No account, tracking, cloud service, administrator installation or runtime downloads.
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111827?style=for-the-badge&logo=apple&logoColor=white)
+![Apple silicon](https://img.shields.io/badge/Apple_silicon-native-5eead4?style=for-the-badge)
+![Swift](https://img.shields.io/badge/Swift-SwiftUI_%2B_AVFoundation-F05138?style=for-the-badge&logo=swift&logoColor=white)
+![No tracking](https://img.shields.io/badge/tracking-zero-a78bfa?style=for-the-badge)
 
-## Build and run
+**If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
 
-Install Xcode 16+ and select it with `xcode-select`. Open `LofiNight.xcodeproj`,
-select the LofiNight scheme and Run. No third-party package downloads are needed;
-the local `Packages/LofiCore` Swift package contains the shared logic.
+</div>
+
+---
+
+![Lo-fi Night library](docs/screenshots/library.png)
+
+## ✨ Why Lo-fi Night?
+
+Static wallpapers get boring. Most live-wallpaper apps are heavy, ad-filled or
+quietly phoning home. Lo-fi Night is a **tiny native menu-bar app** that does one
+thing well: it plays a calm, looping night scene on your desktop, and it gets
+out of the way the moment you need your Mac's full power.
+
+| | |
+|---|---|
+| 🌃 **A new night, every day** | Rotates to the next scene each morning and every time you reopen the lid. Duplicate wake events never skip a scene. |
+| 🎬 **Bring your own clips** | Drop in any MP4 or MOV. Lo-fi Night copies it, generates a poster and adds it to your playlist. |
+| 🔋 **Battery-friendly by design** | Pauses automatically when the desktop is hidden, when the Mac sleeps or the lid is closed, in Low Power Mode, or while chosen apps (games, editors) are in front. |
+| 🖥️ **Multi-display aware** | Silky video on the built-in screen, with a matching still on external displays. |
+| 🔒 **100% local** | No account, no analytics, no cloud and no runtime downloads. Your collection never leaves your Mac. |
+| ↩️ **Leaves no trace** | Quit, and your previous wallpaper is restored. No admin password, no system hacks. |
+| 🎛️ **Menu-bar control** | Next wallpaper, pause animations and restore, all one click from the 🌙 icon. |
+
+## 🚀 Get started in 60 seconds
 
 ```sh
-scripts/test.sh
+git clone https://github.com/babushkai/lofi-night.git
+cd lofi-night
 scripts/build.sh development
 open "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app"
 ```
 
-For a safe UI preview that does not apply a wallpaper or register login startup:
+Needs **Xcode 16+**, **macOS 14+** and an **Apple silicon** Mac. There are no
+third-party dependencies: the shared logic lives in the local `Packages/LofiCore`
+Swift package.
+
+Then:
+
+1. Click **Add videos** and pick your favourite lo-fi / city-night clips.
+2. Press **Apply to desktop**.
+3. Put on some beats. ☕
+
+> 💡 **Tip:** short 8–30 second seamless loops at 1080p look best and barely
+> touch the CPU.
+
+## 🎨 Building a Tokyo-night collection
+
+Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look great:
+
+- 🏮 Rainy lantern-lit alleys and izakaya streets
+- 🚃 Late-night trains and quiet station platforms
+- 🌧️ Rain running down a window over a neon skyline
+- ⛩️ Torii gates and sakura under the moon
+- 🐈 A lone cat wandering wet pavement
+
+Three original CC0 starter scenes ship with the app (*Midnight Kissaten*,
+*Last Train Home*, *Rain at the Window*), so it works out of the box. You can
+remove any scene from the library at any time.
+
+## 🛡️ Privacy
+
+- Videos are copied into `~/Library/Application Support/Lo-fi Night/`, and your originals are untouched.
+- The library is a versioned `library.json` with stable scene IDs and relative paths.
+- A corrupt or newer library opens **read-only** and is never auto-reset.
+- No network access at runtime. Ever.
+
+## 🧱 Under the hood
+
+- **SwiftUI + AppKit** for the menu-bar app and library window
+- **AVFoundation** for muted, looping, hardware-decoded playback
+- **LofiCore** Swift package: rotation calendar (DST-safe), lid-cycle detection and playback policy, all unit-tested
+- **XcodeGen** project spec (`project.yml`); the generated project is committed, so plain Xcode works
+
+```sh
+scripts/test.sh                        # unit tests + starter-pack verification
+scripts/build.sh development           # archive + ad-hoc signed DMG in dist/
+```
+
+Safe UI preview (does not touch your wallpaper or login items):
 
 ```sh
 open "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app" --args --ui-test
 ```
 
-Close any running instance first: macOS may deliver a reopen event to it instead
+Quit any running instance first: macOS may deliver a reopen event to it instead
 of starting a new process with the requested arguments.
 
-The development DMG is in `dist/`. It is ad-hoc signed and **not a public,
-notarized release**. Never disable Gatekeeper to distribute it.
+<details>
+<summary><b>Developer notes</b></summary>
 
-`project.yml` is the XcodeGen source; the generated Xcode project is committed.
-Regeneration requires XcodeGen (`brew install xcodegen`); ordinary builds do not.
+- Regenerate the starter scenes with system frameworks only:
+  ```sh
+  swiftc scripts/GenerateStarterPack.swift -o build/generate-starter
+  build/generate-starter Resources/StarterPack
+  ```
+- Integration tests and preview rendering run in isolated temporary libraries:
+  ```sh
+  "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --integration-test
+  "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --render-preview /tmp/lofi-library.png
+  ```
+- Release process: [distribution](docs/DISTRIBUTION.md) · [acceptance checks](docs/ACCEPTANCE.md) · [validation log](docs/VALIDATION.md)
+- The development DMG in `dist/` is ad-hoc signed and **not notarized**. Never disable Gatekeeper to distribute it.
 
-## User data and migration
+</details>
 
-The app copies imported videos into `~/Library/Application Support/Lo-fi Night/`.
-Its versioned `library.json` uses stable UUID scene IDs and relative asset paths.
-A corrupt or newer manifest is preserved and opens read-only with an error;
-there is no destructive automatic reset. Back up the folder before manual recovery.
+## 🗺️ Roadmap
 
-The earlier personal helper and its downloaded collection are not auto-migrated
-or bundled. To import that collection, use **Add videos** and select only your
-night videos. Stop its `local.lofi-wallpaper` agent before applying a wallpaper
-with this app, so two desktop players do not compete. Development does not alter
-that installed helper.
+- [ ] Notarized download (no Xcode required)
+- [ ] Themed playlists (Tokyo Night, Cozy Rooms, Nature)
+- [ ] Time-of-day aware scenes
+- [ ] Optional ambient rain / lo-fi audio
 
-## Starter collection
+Ideas and PRs are welcome. Open an issue!
 
-- **Midnight Kissaten** — a little coffee shop, neon, rain and wet pavement.
-- **Last Train Home** — an elevated local train, city lights and a night market.
-- **Rain at the Window** — a quiet apartment, a coffee cup and distant skyline.
+## 📜 License
 
-These are original vector animations, not footage of identifiable real places.
-Only rain, steam, glints and reflections move; there is no image-panning effect.
-They are intentionally simple starter art. Import richer footage you own to
-expand your collection. Asset rights and provenance are in
-`Resources/StarterPack/LICENSE.txt` and `scripts/GenerateStarterPack.swift`.
+Starter video and poster assets are released under **CC0 1.0** (see
+`Resources/StarterPack/LICENSE.txt`). The app source code is © its author, and
+no redistribution license has been granted yet. Imported videos belong to their
+respective creators; no third-party footage is included in this repository.
 
-Regenerate assets with macOS system frameworks (no downloads):
+<div align="center">
 
-```sh
-swiftc scripts/GenerateStarterPack.swift -o build/generate-starter
-build/generate-starter Resources/StarterPack
-```
+**Made for slow evenings. 🌙**
 
-## Public release
+If Lo-fi Night made your desktop cozier, **⭐ star it** and share it with a friend who codes at 2am.
 
-See [distribution](docs/DISTRIBUTION.md) and [acceptance checks](docs/ACCEPTANCE.md).
-Developer ID signing, notarization, a clean-user installation test and real
-hardware compatibility checks are required before calling a build publicly ready.
-Automatic updates, Intel support and App Store submission are deferred.
-
-App source has no redistribution license granted at this stage. Starter video
-and poster assets are separately released under CC0 1.0. No third-party footage
-from the personal wallpaper collection is included in the app or repository.
-
-## Preview and validation
-
-![Library preview](docs/screenshots/library.png)
-
-[Preferences preview](docs/screenshots/preferences.png) ·
-[Recorded local validation and remaining release gates](docs/VALIDATION.md)
-
-Internal test commands (use the executable directly, not a running GUI instance):
-
-```sh
-"build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --integration-test
-"build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --render-preview /tmp/lofi-library.png
-```
-
-These create isolated temporary libraries and do not apply desktop wallpapers.
+</div>
