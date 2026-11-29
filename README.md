@@ -13,11 +13,11 @@
 
 **If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
 
+<img src="docs/media/hero.gif" alt="Rainy Tokyo night scenes cross-fading: neon streets, an izakaya alley, Shibuya crossing, paper lanterns" width="100%">
+
 </div>
 
 ---
-
-![Lo-fi Night library](docs/screenshots/library.png)
 
 ## ✨ Why Lo-fi Night?
 
@@ -60,6 +60,10 @@ Then:
 
 ## 🎨 Building a Tokyo-night collection
 
+<img src="docs/media/gallery.gif" alt="Gallery of eight looping Tokyo night clips: izakaya street, paper lantern, neon rain, rain on glass, mahjong neon signs, Tokyo Tower skyline, Tokyo Tower street, Shibuya crossing" width="100%">
+
+<sub>Example clips: free stock footage from <a href="https://mixkit.co/free-stock-video/tokyo/">Mixkit</a> (Mixkit Free License). Drop clips like these into Lo-fi Night with <b>Add videos</b>.</sub>
+
 Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look great:
 
 - 🏮 Rainy lantern-lit alleys and izakaya streets
@@ -71,6 +75,13 @@ Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look g
 Three original CC0 starter scenes ship with the app (*Midnight Kissaten*,
 *Last Train Home*, *Rain at the Window*), so it works out of the box. You can
 remove any scene from the library at any time.
+
+<details>
+<summary><b>📸 See the app</b></summary>
+
+![Lo-fi Night library](docs/screenshots/library.png)
+
+</details>
 
 ## 🛡️ Privacy
 
@@ -132,7 +143,9 @@ Ideas and PRs are welcome. Open an issue!
 Starter video and poster assets are released under **CC0 1.0** (see
 `Resources/StarterPack/LICENSE.txt`). The app source code is © its author, and
 no redistribution license has been granted yet. Imported videos belong to their
-respective creators; no third-party footage is included in this repository.
+respective creators. The README preview GIFs (`docs/media/`) are made from
+[Mixkit](https://mixkit.co) free stock footage under the Mixkit Free License;
+no third-party footage is bundled in the app.
 
 <div align="center">
 
