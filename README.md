@@ -1,17 +1,16 @@
 <div align="center">
 
-# 🌙 Tokyo Lo-fi Night
+<img src="docs/media/banner.png" alt="Tokyo Lo-fi Night: animated wallpapers for macOS" width="100%">
 
-### Turn your Mac desktop into a rainy Tokyo night.
+### 東京の夜を、あなたのデスクトップに。
+**Turn your Mac desktop into a rainy Tokyo night.**
 
-**Animated lo-fi city wallpapers for macOS. Neon alleys, late trains and rain on the window, playing quietly behind your work.**
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-FFAB61?style=for-the-badge&logo=apple&logoColor=white&labelColor=0b0918)
+![Apple silicon](https://img.shields.io/badge/Apple_silicon-native-FF6699?style=for-the-badge&labelColor=0b0918)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-AVFoundation-DC3D33?style=for-the-badge&logo=swift&logoColor=white&labelColor=0b0918)
+![No tracking](https://img.shields.io/badge/tracking-zero-A8A1BD?style=for-the-badge&labelColor=0b0918)
 
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111827?style=for-the-badge&logo=apple&logoColor=white)
-![Apple silicon](https://img.shields.io/badge/Apple_silicon-native-5eead4?style=for-the-badge)
-![Swift](https://img.shields.io/badge/Swift-SwiftUI_%2B_AVFoundation-F05138?style=for-the-badge&logo=swift&logoColor=white)
-![No tracking](https://img.shields.io/badge/tracking-zero-a78bfa?style=for-the-badge)
-
-[![Download for Mac](https://img.shields.io/badge/⬇_Download-for_Mac-5eead4?style=for-the-badge&labelColor=0b0d16)](https://github.com/babushkai/lofi-night/releases/latest)
+[![Download for Mac](https://img.shields.io/badge/⬇_Download-for_Mac-FFAB61?style=for-the-badge&labelColor=DC3D33)](https://github.com/babushkai/lofi-night/releases/latest)
 
 **If this makes your desktop a little calmer, please ⭐ star the repo.**
 
@@ -19,9 +18,9 @@
 
 </div>
 
----
+<br>
 
-## ✨ Why Tokyo Lo-fi Night?
+## 理由 ─ Why Tokyo Lo-fi Night?
 
 Static wallpapers get boring. Most live-wallpaper apps are heavy, ad-filled or
 quietly phoning home. Lo-fi Night is a **tiny native menu-bar app** that does one
@@ -38,7 +37,7 @@ out of the way the moment you need your Mac's full power.
 | ↩️ **Leaves no trace** | Quit, and your previous wallpaper is restored. No admin password, no system hacks. |
 | 🎛️ **Menu-bar control** | Next wallpaper, pause animations and restore, all one click from the 🌙 icon. |
 
-## ⬇️ Download
+## 入手 ─ Download
 
 <div align="center">
 
@@ -60,7 +59,7 @@ Want your own clips? Click **Add videos** and choose any MP4 or MOV.
 > 💡 **Tip:** short 8–30 second seamless loops at 1080p look best and barely
 > touch the CPU.
 
-## 🏮 Eight painted Tokyo nights, included
+## 夜景 ─ Eight painted Tokyo nights, included
 
 <img src="docs/media/gallery.gif" alt="Eight looping painted Tokyo scenes: rainy izakaya alley, last train platform, snowy shrine, ramen stall, sakura canal, konbini corner, rooftop garden, rainy window desk" width="100%">
 
@@ -75,7 +74,7 @@ past, puddles ripple with neon, snow drifts in gusts, steam curls from the ramen
 pot and traffic lights cycle on empty streets. All eight are free under **CC0** and
 ready the moment you open the app.
 
-### Add your own
+### 持ち込み ─ Add your own
 
 Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look great:
 
@@ -87,21 +86,21 @@ Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look g
 
 You can remove any scene, including the included ones, from the library at any time.
 
-<details>
-<summary><b>📸 See the app</b></summary>
+## 画面 ─ The app
 
-![Lo-fi Night library](docs/screenshots/library.png)
+Your library takes on the colours of the night you pick: the painting glows
+behind the window, lit by lantern amber and a little neon.
 
-</details>
+<img src="docs/screenshots/library.png" alt="The Lo-fi Night library window: a blurred rainy-alley backdrop, a vermilion 夜 seal, serif titles and eight painted scene cards" width="100%">
 
-## 🛡️ Privacy
+## 秘密 ─ Privacy
 
 - Videos are copied into `~/Library/Application Support/Lo-fi Night/`, and your originals are untouched.
 - The library is a versioned `library.json` with stable scene IDs and relative paths.
 - A corrupt or newer library opens **read-only** and is never auto-reset.
 - No network access at runtime. Ever.
 
-## 🧱 Under the hood
+## 仕組み ─ Under the hood
 
 - **SwiftUI + AppKit** for the menu-bar app and library window
 - **AVFoundation** for muted, looping, hardware-decoded playback
@@ -140,12 +139,13 @@ of starting a new process with the requested arguments.
   "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --integration-test
   "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --render-preview /tmp/lofi-library.png
   ```
+- README banner: `swift scripts/readme-banner.swift` renders `docs/media/banner.png` in the app's style.
 - Release process: [distribution](docs/DISTRIBUTION.md) · [acceptance checks](docs/ACCEPTANCE.md) · [validation log](docs/VALIDATION.md)
 - The development DMG in `dist/` is ad-hoc signed and **not notarized**. Never disable Gatekeeper to distribute it.
 
 </details>
 
-## 📜 License
+## 権利 ─ License
 
 Starter video and poster assets are released under **CC0 1.0** (see
 `Resources/StarterPack/LICENSE.txt`). The app source code is © its author, and
@@ -155,7 +155,9 @@ CC0 starter scenes; no third-party footage is bundled in the app or repository.
 
 <div align="center">
 
-**Made for slow evenings. 🌙**
+<br>
+
+**おやすみなさい。** Made for slow evenings. 🏮
 
 If Lo-fi Night made your desktop cozier, **⭐ star it** and share it with a friend who codes at 2am.
 
