@@ -32,7 +32,7 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
             guard let self else { exit(1) }
             let renderer = ImageRenderer(content: LibraryView(controller: self, store: self.store)
-                .frame(width: 1120, height: 1190).preferredColorScheme(.dark))
+                .frame(width: 1120, height: 1240).preferredColorScheme(.dark))
             renderer.scale = 1
             guard let image = renderer.cgImage else { exit(1) }
             let rep = NSBitmapImageRep(cgImage: image)

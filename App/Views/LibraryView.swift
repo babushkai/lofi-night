@@ -1,11 +1,18 @@
 import SwiftUI
 import AVKit
+import CoreImage
 import LofiCore
 
-private let ink = Color(red: 0.035, green: 0.045, blue: 0.085)
-private let panel = Color(red: 0.065, green: 0.075, blue: 0.125)
-private let mint = Color(red: 0.47, green: 0.91, blue: 0.85)
-private let muted = Color(red: 0.57, green: 0.60, blue: 0.70)
+private let ink = Color(red: 0.045, green: 0.035, blue: 0.095)
+private let panel = Color(red: 0.09, green: 0.07, blue: 0.15)
+private let lantern = Color(red: 1.0, green: 0.67, blue: 0.38)
+private let neon = Color(red: 1.0, green: 0.40, blue: 0.60)
+private let vermilion = Color(red: 0.86, green: 0.24, blue: 0.20)
+private let paper = Color(red: 0.97, green: 0.94, blue: 0.89)
+private let muted = Color(red: 0.66, green: 0.63, blue: 0.74)
+private let hairline = Color.white.opacity(0.09)
+private func mincho(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font { .system(size: size, weight: weight, design: .serif) }
+private func kanji(_ size: CGFloat) -> Font { .custom("Hiragino Mincho ProN", size: size) }
 
 struct LibraryView: View {
     @ObservedObject var controller: AppController
@@ -18,14 +25,15 @@ struct LibraryView: View {
     var body: some View {
         HStack(spacing: 0) {
             sidebar
-            Divider().overlay(.white.opacity(0.06))
+            Rectangle().fill(hairline).frame(width: 1)
             Group {
                 if CommandLine.arguments.contains("--render-preview") {
                     Color.clear.overlay(alignment: .top) { pageContent }.clipped()
                 } else { ScrollView { pageContent } }
-            }.background(ink)
+            }
         }
-        .font(.system(size: 13)).foregroundStyle(.white).toggleStyle(NightToggleStyle())
+        .background { NightBackdrop(poster: store.selected.map { store.asset($0.poster) }) }
+        .font(.system(size: 13)).foregroundStyle(paper).toggleStyle(NightToggleStyle()).tint(lantern)
         .alert("Lo-fi Night", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
             Button("OK") { store.errorMessage = nil }
         } message: { Text(store.errorMessage ?? "") }
@@ -50,91 +58,108 @@ struct LibraryView: View {
         }.padding(32).padding(.top, 14).frame(maxWidth: .infinity, alignment: .leading)
     }
     private var sidebar: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            HStack(spacing: 10) {
-                Image(systemName: "moon.stars.fill").font(.system(size: 22)).foregroundStyle(mint)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("lo-fi night").font(.system(size: 18, weight: .semibold, design: .rounded))
-                    Text("A quieter desktop").font(.system(size: 10)).foregroundStyle(muted)
+        VStack(alignment: .leading, spacing: 30) {
+            HStack(spacing: 12) {
+                Text("夜").font(kanji(20)).foregroundStyle(paper)
+                    .frame(width: 36, height: 36)
+                    .background(vermilion, in: RoundedRectangle(cornerRadius: 7))
+                    .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(paper.opacity(0.35), lineWidth: 1).padding(3))
+                    .shadow(color: vermilion.opacity(0.55), radius: 10)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("lo-fi night").font(mincho(18, .semibold))
+                    Text("東京 · after hours").font(kanji(10)).foregroundStyle(muted)
                 }
-            }.padding(.bottom, 10)
-            VStack(spacing: 6) {
-                nav("Library", icon: "square.grid.2x2")
-                nav("Preferences", icon: "slider.horizontal.3")
-                nav("About", icon: "sparkles")
+            }.padding(.bottom, 6)
+            VStack(spacing: 4) {
+                nav("Library", jp: "ライブラリ", icon: "square.grid.2x2")
+                nav("Preferences", jp: "設定", icon: "slider.horizontal.3")
+                nav("About", jp: "について", icon: "moon.haze")
             }
             Spacer()
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 6) {
-                    Circle().fill(store.document.wallpaperEnabled ? mint : muted).frame(width: 5, height: 5)
-                    Text(store.document.wallpaperEnabled ? "DESKTOP ON" : "DESKTOP OFF")
-                        .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5)
+            VStack(alignment: .leading, spacing: 9) {
+                HStack(spacing: 7) {
+                    Circle().fill(store.document.wallpaperEnabled ? neon : muted.opacity(0.6)).frame(width: 6, height: 6)
+                        .shadow(color: store.document.wallpaperEnabled ? neon : .clear, radius: 4)
+                    Text(store.document.wallpaperEnabled ? "ON AIR" : "DESKTOP OFF")
+                        .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.8)
+                        .foregroundStyle(store.document.wallpaperEnabled ? neon : muted)
                 }
-                Text(store.selected?.title ?? "Choose your first scene").font(.system(size: 12, weight: .medium)).lineLimit(2)
+                Text(store.selected?.title ?? "Choose your first scene").font(mincho(13, .medium)).lineLimit(2)
                 Text("Made for slow evenings.").font(.system(size: 10)).foregroundStyle(muted)
             }.padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                .background(.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 12))
-        }.padding(20).padding(.top, 24).frame(width: 192).background(panel.opacity(0.6))
+                .background(.black.opacity(0.25), in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(hairline))
+        }.padding(20).padding(.top, 24).frame(width: 200).background(.black.opacity(0.32))
     }
-    private func nav(_ title: String, icon: String) -> some View {
-        Button { page = title } label: {
-            HStack(spacing: 10) {
+    private func nav(_ title: String, jp: String, icon: String) -> some View {
+        let active = page == title
+        return Button { page = title } label: {
+            HStack(spacing: 11) {
                 Image(systemName: icon).frame(width: 16)
-                Text(title).fontWeight(page == title ? .semibold : .regular)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).fontWeight(active ? .semibold : .regular)
+                    Text(jp).font(kanji(9)).opacity(0.7)
+                }
                 Spacer()
                 if title == "Library" { Text("\(store.document.scenes.count)").font(.system(size: 10, design: .monospaced)).foregroundStyle(muted) }
-            }.padding(.horizontal, 12).padding(.vertical, 11)
-                .foregroundStyle(page == title ? mint : muted)
-                .background(page == title ? mint.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+            }.padding(.horizontal, 12).padding(.vertical, 8)
+                .foregroundStyle(active ? lantern : muted)
+                .background(active ? lantern.opacity(0.09) : Color.clear, in: RoundedRectangle(cornerRadius: 8))
+                .overlay(alignment: .leading) {
+                    if active { Capsule().fill(lantern).frame(width: 3, height: 20).shadow(color: lantern, radius: 5).offset(x: -1) }
+                }
         }.buttonStyle(.plain)
     }
     @ViewBuilder private var library: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 8) {
-                eyebrow("YOUR NIGHT, ON LOOP")
-                Text("City lights. Quiet nights.").font(.system(size: 28, weight: .semibold, design: .rounded))
+                eyebrow("今夜", "YOUR NIGHT, ON LOOP")
+                Text("City lights. Quiet nights.").font(mincho(32, .medium))
                 Text("A little atmosphere, every time you open your Mac.").foregroundStyle(muted)
             }
             Spacer()
             Button { controller.importVideos() } label: { Label(store.importing ? "Importing…" : "Add videos", systemImage: "plus") }
-                .buttonStyle(.borderedProminent).tint(mint).foregroundStyle(ink).disabled(store.importing || !store.canWrite)
+                .buttonStyle(LanternButtonStyle()).disabled(store.importing || !store.canWrite)
         }
         if !store.canWrite {
             Text("Your saved library needs attention. Its files have been preserved. Open the library folder from Preferences to recover it.")
                 .padding().background(Color.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
         } else if !store.document.onboardingCompleted {
             HStack(spacing: 16) {
-                Image(systemName: "hand.wave").font(.title2).foregroundStyle(mint)
+                Image(systemName: "lamp.ceiling.fill").font(.title2).foregroundStyle(lantern).shadow(color: lantern.opacity(0.7), radius: 8)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Welcome to your night shift.").fontWeight(.semibold)
+                    Text("Welcome to your night shift.").font(mincho(15, .semibold))
                     Text("Try an original scene below, or bring your own videos. Nothing changes until you press Apply.")
                         .font(.system(size: 12)).foregroundStyle(muted)
                 }
                 Spacer()
-                Button("Got it") { store.completeOnboarding() }.buttonStyle(.bordered)
-            }.padding(16).background(mint.opacity(0.06), in: RoundedRectangle(cornerRadius: 12))
+                Button("Got it") { store.completeOnboarding() }.buttonStyle(GlassButtonStyle())
+            }.padding(16).glassCard()
         }
         if let selected = store.selected {
             ZStack(alignment: .bottomLeading) {
-                Poster(url: store.asset(selected.poster)).frame(height: 235).clipped()
-                LinearGradient(colors: [.clear, .black.opacity(0.88)], startPoint: .top, endPoint: .bottom)
+                Poster(url: store.asset(selected.poster)).frame(height: 260).clipped()
+                LinearGradient(colors: [.clear, ink.opacity(0.35), ink.opacity(0.92)], startPoint: .top, endPoint: .bottom)
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 7) {
-                        Text(store.document.wallpaperEnabled ? "ON YOUR DESKTOP" : "READY WHEN YOU ARE")
-                            .font(.system(size: 9, weight: .medium, design: .monospaced)).tracking(2).foregroundStyle(mint)
-                        Text(selected.title).font(.system(size: 25, weight: .medium, design: .rounded))
+                        Text(store.document.wallpaperEnabled ? "● ON YOUR DESKTOP" : "READY WHEN YOU ARE")
+                            .font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(2.2).foregroundStyle(neon)
+                            .shadow(color: neon.opacity(0.8), radius: 6)
+                        Text(selected.title).font(mincho(28, .medium)).shadow(color: .black.opacity(0.6), radius: 8)
                         Text("\(Int(selected.duration))s loop  ·  Silent  ·  \(store.document.wallpaperEnabled ? "Rotation enabled in Preferences" : "Original starter collection")")
                             .font(.system(size: 11)).foregroundStyle(.white.opacity(0.65))
                     }
                     Spacer()
                     Button { controller.preview(selected) } label: { Image(systemName: "play.fill").padding(8) }
-                        .buttonStyle(.bordered).help("Preview video")
-                    Button("Apply to desktop") { store.select(selected) }.buttonStyle(.borderedProminent).tint(mint).foregroundStyle(ink).disabled(!store.canWrite)
-                }.padding(23)
-            }.frame(height: 235).clipShape(RoundedRectangle(cornerRadius: 16)).overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(.white.opacity(0.08)))
+                        .buttonStyle(GlassButtonStyle()).help("Preview video")
+                    Button("Apply to desktop") { store.select(selected) }.buttonStyle(LanternButtonStyle()).disabled(!store.canWrite)
+                }.padding(24)
+            }.frame(height: 260).clipShape(RoundedRectangle(cornerRadius: 18))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(hairline))
+                .shadow(color: lantern.opacity(0.14), radius: 30, y: 10)
         }
         HStack {
-            eyebrow("THE COLLECTION")
+            eyebrow("夜景", "THE COLLECTION")
             Spacer()
             Image(systemName: "magnifyingglass").foregroundStyle(muted)
             if CommandLine.arguments.contains("--render-preview") {
@@ -151,7 +176,7 @@ struct LibraryView: View {
             }
         }
         HStack(spacing: 6) {
-            Image(systemName: "leaf")
+            Image(systemName: "cloud.rain")
             Text("Playback rests when your desktop is hidden. Your library stays on your Mac.")
         }.font(.system(size: 11)).foregroundStyle(muted).padding(.top, 2)
     }
@@ -161,13 +186,16 @@ struct LibraryView: View {
                 ZStack(alignment: .topTrailing) {
                     Poster(url: store.asset(scene.poster)).aspectRatio(16 / 9, contentMode: .fit).clipped()
                     if scene.id == store.selected?.id {
-                        Image(systemName: "checkmark.circle.fill").foregroundStyle(mint).padding(9).shadow(radius: 5)
+                        Text("今夜").font(kanji(10)).foregroundStyle(paper).padding(.horizontal, 7).padding(.vertical, 4)
+                            .background(vermilion, in: RoundedRectangle(cornerRadius: 4)).padding(9).shadow(radius: 4)
                     }
-                }.clipShape(RoundedRectangle(cornerRadius: 10))
+                }.clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(scene.id == store.selected?.id ? lantern.opacity(0.85) : hairline, lineWidth: scene.id == store.selected?.id ? 1.5 : 1))
+                    .shadow(color: scene.id == store.selected?.id ? lantern.opacity(0.35) : .black.opacity(0.35), radius: scene.id == store.selected?.id ? 14 : 8, y: 4)
             }.buttonStyle(.plain).disabled(!store.canWrite)
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(scene.title).font(.system(size: 12, weight: .semibold)).lineLimit(1)
+                    Text(scene.title).font(mincho(13, .medium)).lineLimit(1)
                     Text("\(Int(scene.duration))s  ·  \(scene.attribution == nil ? "Your video" : "Starter scene")")
                         .font(.system(size: 10)).foregroundStyle(muted)
                 }
@@ -190,8 +218,8 @@ struct LibraryView: View {
         }
     }
     @ViewBuilder private var preferences: some View {
-        eyebrow("SET THE RHYTHM")
-        Text("A desktop that knows when to rest.").font(.system(size: 27, weight: .semibold, design: .rounded))
+        eyebrow("設定", "SET THE RHYTHM")
+        Text("A desktop that knows when to rest.").font(mincho(30, .medium))
         preferenceGroup("Rotation") {
             settingToggle("A new scene every day", key: \.rotateDaily)
             settingToggle("A new scene when the lid reopens", key: \.rotateOnLidOpen)
@@ -228,13 +256,16 @@ struct LibraryView: View {
     }
     private func preferenceGroup<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(title).font(.system(size: 15, weight: .semibold)); content()
-        }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(panel, in: RoundedRectangle(cornerRadius: 12))
+            Text(title).font(mincho(16, .semibold)); content().buttonStyle(GlassButtonStyle())
+        }.padding(22).frame(maxWidth: .infinity, alignment: .leading).glassCard()
     }
     private var about: some View {
         VStack(alignment: .leading, spacing: 22) {
-            Image(systemName: "moon.stars.fill").font(.system(size: 45)).foregroundStyle(mint)
-            Text("Lo-fi Night").font(.system(size: 36, weight: .semibold, design: .rounded))
+            Text("夜").font(kanji(40)).foregroundStyle(paper).frame(width: 72, height: 72)
+                .background(vermilion, in: RoundedRectangle(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(paper.opacity(0.35)).padding(5))
+                .shadow(color: vermilion.opacity(0.5), radius: 18)
+            Text("Lo-fi Night").font(mincho(40, .medium))
             Text("A quieter desktop. A little neon. A new night, every time.").font(.title3).foregroundStyle(muted)
             Text("Version 0.3.1 · Apple silicon · macOS 14+").foregroundStyle(muted)
             Divider()
@@ -244,8 +275,12 @@ struct LibraryView: View {
             Text("Quit from the menu bar to stop playback and restore your previous wallpaper. Disable Open at login before removing the app.").font(.caption).foregroundStyle(muted)
         }.frame(maxWidth: 680, alignment: .leading)
     }
-    private func eyebrow(_ text: String) -> some View {
-        Text(text).font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(2).foregroundStyle(mint.opacity(0.8))
+    private func eyebrow(_ jp: String, _ text: String) -> some View {
+        HStack(spacing: 8) {
+            Text(jp).font(kanji(11)).foregroundStyle(neon).shadow(color: neon.opacity(0.7), radius: 5)
+            Rectangle().fill(neon.opacity(0.5)).frame(width: 14, height: 1)
+            Text(text).font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(2.2).foregroundStyle(lantern.opacity(0.85))
+        }
     }
 }
 
@@ -278,12 +313,64 @@ private struct NightToggleStyle: ToggleStyle {
                 configuration.label
                 Spacer()
                 ZStack {
-                    Capsule().fill(configuration.isOn ? mint : Color.white.opacity(0.16))
+                    Capsule().fill(configuration.isOn ? lantern : Color.white.opacity(0.14))
+                        .shadow(color: configuration.isOn ? lantern.opacity(0.6) : .clear, radius: 6)
                     Circle().fill(configuration.isOn ? ink : Color.white.opacity(0.8))
                         .frame(width: 12, height: 12).offset(x: configuration.isOn ? 7 : -7)
                 }.frame(width: 32, height: 18)
             }.contentShape(Rectangle())
         }.buttonStyle(.plain)
             .accessibilityValue(configuration.isOn ? "On" : "Off")
+    }
+}
+
+private struct NightBackdrop: View {
+    let poster: URL?
+    var body: some View {
+        ZStack {
+            ink
+            if let poster { Poster(url: poster).blur(radius: 80).scaleEffect(1.3).opacity(0.55) }
+            LinearGradient(colors: [ink.opacity(0.55), ink.opacity(0.88), ink.opacity(0.96)], startPoint: .top, endPoint: .bottom)
+            RadialGradient(colors: [lantern.opacity(0.10), .clear], center: .topTrailing, startRadius: 0, endRadius: 700)
+            RadialGradient(colors: [neon.opacity(0.07), .clear], center: .bottomLeading, startRadius: 0, endRadius: 650)
+            if let grain = Grain.image {
+                Image(decorative: grain, scale: 1).resizable(resizingMode: .tile).opacity(0.05).blendMode(.overlay)
+            }
+        }.ignoresSafeArea()
+    }
+}
+
+private enum Grain {
+    static let image: CGImage? = {
+        guard let noise = CIFilter(name: "CIRandomGenerator")?.outputImage?
+            .cropped(to: CGRect(x: 0, y: 0, width: 256, height: 256))
+            .applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0]) else { return nil }
+        return CIContext().createCGImage(noise, from: noise.extent)
+    }()
+}
+
+private struct LanternButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.system(size: 12, weight: .semibold)).foregroundStyle(ink)
+            .padding(.horizontal, 14).padding(.vertical, 7)
+            .background(LinearGradient(colors: [Color(red: 1, green: 0.78, blue: 0.52), lantern], startPoint: .top, endPoint: .bottom), in: Capsule())
+            .shadow(color: lantern.opacity(configuration.isPressed ? 0.2 : 0.45), radius: 10, y: 2)
+            .opacity(configuration.isPressed ? 0.85 : 1)
+    }
+}
+
+private struct GlassButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.system(size: 12, weight: .medium)).foregroundStyle(paper)
+            .padding(.horizontal, 12).padding(.vertical, 7)
+            .background(.white.opacity(configuration.isPressed ? 0.14 : 0.08), in: Capsule())
+            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+    }
+}
+
+private extension View {
+    func glassCard() -> some View {
+        background(.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(hairline))
     }
 }
