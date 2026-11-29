@@ -14,7 +14,7 @@ Completed on this Apple silicon Mac with Xcode 26.6:
 - Library and preferences SwiftUI preview pixels were inspected. The renderer
   substitutes static labels for the native search/menu controls; it is not
   evidence of an end-to-end native UI interaction test. See screenshots/.
-- Twelve CC0 starter loops, posters and original generation source are included;
+- Eight CC0 starter loops, posters and original generation source are included;
   no footage from the personal downloaded collection is bundled.
 - Existing personal wallpaper helper and its collection were not stopped,
   migrated or changed during these tests. App tests used isolated temporary data.

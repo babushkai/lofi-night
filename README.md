@@ -15,7 +15,7 @@
 
 **If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
 
-<img src="docs/media/hero.gif" alt="Painted Tokyo-night scenes that ship with Lo-fi Night: Shibuya at dusk, a last train, a snowy shrine, Golden Gai neon, sakura canal, highway in the rain" width="100%">
+<img src="docs/media/hero.gif" alt="Painted Tokyo-night scenes that ship with Lo-fi Night: a rainy izakaya alley, the last train, a snowy shrine, a sakura canal and a ramen stall" width="100%">
 
 </div>
 
@@ -60,22 +60,20 @@ Want your own clips? Click **Add videos** and choose any MP4 or MOV.
 > 💡 **Tip:** short 8–30 second seamless loops at 1080p look best and barely
 > touch the CPU.
 
-## 🏮 Twelve painted Tokyo nights, included
+## 🏮 Eight painted Tokyo nights, included
 
-<img src="docs/media/gallery.gif" alt="Twelve looping painted Tokyo scenes, from rainy alleys and a snowy shrine to Golden Gai neon, sakura canals and a dawn bedroom" width="100%">
+<img src="docs/media/gallery.gif" alt="Eight looping painted Tokyo scenes: rainy izakaya alley, last train platform, snowy shrine, ramen stall, sakura canal, konbini corner, rooftop garden, rainy window desk" width="100%">
 
-| | | |
-|---|---|---|
-| 🏮 **Rainy Izakaya Alley** | 🚦 **Shibuya Scramble at Dusk** | 🚃 **Last Train, Tsukimidai** |
-| ⛩️ **Snowy Shrine Lanterns** | 🍢 **Golden Gai Neon** | 🍜 **Ramen Stall Under the Tracks** |
-| 🌸 **Riverside Sakura Night** | 🏪 **Konbini Corner in the Rain** | 🛣️ **Highway Overpass in the Rain** |
-| 🌃 **Rooftop Garden, Tokyo Tower** | 🐈 **Dawn from the Apartment Window** | 🎧 **Rainy Window Desk** |
+| | | | |
+|---|---|---|---|
+| 🏮 **Rainy Izakaya Alley** | 🚃 **Last Train, Tsukimidai** | ⛩️ **Snowy Shrine Lanterns** | 🍜 **Ramen Stall Under the Tracks** |
+| 🌸 **Riverside Sakura Night** | 🏪 **Konbini Corner in the Rain** | 🌃 **Rooftop Garden, Tokyo Tower** | 🎧 **Rainy Window Desk** |
 
-Rain, snow and sakura petals. Dusk, midnight and dawn. Watercolor, city-pop and
-anime-film styles. Every scene is an original painting made for Lo-fi Night and
-brought to life: trains glide past, umbrella crowds cross, headlights stream,
-neon blinks, steam curls and a cat keeps watch. All twelve are free under
-**CC0** and ready the moment you open the app.
+Rain, snow and sakura petals, painted with real texture: every scene is an
+original painting made for Lo-fi Night and brought to life. The last train glides
+past, puddles ripple with neon, snow drifts in gusts, steam curls from the ramen
+pot and traffic lights cycle on empty streets. All eight are free under **CC0** and
+ready the moment you open the app.
 
 ### Add your own
 

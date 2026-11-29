@@ -55,7 +55,10 @@ void ripples(double x,double y,double w,double h,int count){
  cairo_save(c);cairo_translate(c,cx,cy);cairo_scale(c,1,.23);color(0xc4e7ec,.42*sin(PI*z));cairo_set_line_width(c,.47);cairo_arc(c,0,0,r,.1,5.3);cairo_stroke(c);cairo_restore(c);
  }
 }
+// Figure sprites read as flat stick figures against the paintings; keep scenes unpopulated.
+constexpr bool kDrawFigures=false;
 void walker(double x,double y,double h,int id,bool umbrella,bool reflection,int dir){
+ if(!kDrawFigures) return;
  double step=sin(a*(7+id%3)+id*2),lift=cos(2*a*(7+id%3)+id*4);
  cairo_save(c);cairo_translate(c,x,y);cairo_scale(c,h/20*dir,h/20*(reflection?-.47:1));cairo_push_group(c);
  double hip=-8+.34*lift;

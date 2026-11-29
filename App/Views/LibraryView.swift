@@ -236,7 +236,7 @@ struct LibraryView: View {
             Image(systemName: "moon.stars.fill").font(.system(size: 45)).foregroundStyle(mint)
             Text("Lo-fi Night").font(.system(size: 36, weight: .semibold, design: .rounded))
             Text("A quieter desktop. A little neon. A new night, every time.").font(.title3).foregroundStyle(muted)
-            Text("Version 0.3.0 · Apple silicon · macOS 14+").foregroundStyle(muted)
+            Text("Version 0.3.1 · Apple silicon · macOS 14+").foregroundStyle(muted)
             Divider()
             Text("Original starter scenes").font(.headline)
             Text("Original painted Tokyo-night scenes created for Lo-fi Night and released under CC0 1.0. They depict imagined Japanese city nights, not specific real locations. Rain, steam, lights and reflections move within a fixed scene.").foregroundStyle(muted)
