@@ -20,5 +20,5 @@ for scene in scenes:
     assert keyframe.is_file(), f'Missing keyframe for {slug}'
 assert (root / 'LICENSE.txt').is_file()
 print(f'Verified: {len(scenes)} original CC0 starter scenes, posters, IDs and provenance.')
-for script in ['generate-alley.sh', 'generate-scenes.sh', 'animate-scenes.cpp', 'keyframes/prompts.txt']:
+for script in ['render.sh', 'animate.cpp', 'prompts.txt']:
     assert (repo / 'scripts' / 'starter-pack' / script).is_file(), f'Missing {script}'

@@ -6,7 +6,7 @@
   duplicate IDs, future-version rejection, DST/missed days, lid/wake deduplication,
   and energy/application pause policy.
 - Xcode Debug and Release arm64 builds.
-- Starter provenance checks: six original CC0 videos, posters, keyframes and metadata.
+- Starter provenance checks: twelve original CC0 videos, posters, keyframes and metadata.
 - App signature verification and DMG filesystem verification.
 
 ## Interactive, on this Mac
