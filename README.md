@@ -15,7 +15,7 @@
 
 **If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
 
-<img src="docs/media/hero.gif" alt="Rainy Tokyo night scenes cross-fading: neon streets, an izakaya alley, Shibuya crossing, paper lanterns" width="100%">
+<img src="docs/media/hero.gif" alt="The six painted Tokyo-night scenes that ship with Lo-fi Night, cross-fading in the rain" width="100%">
 
 </div>
 
@@ -60,11 +60,20 @@ Want your own clips? Click **Add videos** and choose any MP4 or MOV.
 > 💡 **Tip:** short 8–30 second seamless loops at 1080p look best and barely
 > touch the CPU.
 
-## 🎨 Building a Tokyo-night collection
+## 🏮 Six painted Tokyo nights, included
 
-<img src="docs/media/gallery.gif" alt="Gallery of eight looping Tokyo night clips: izakaya street, paper lantern, neon rain, rain on glass, mahjong neon signs, Tokyo Tower skyline, Tokyo Tower street, Shibuya crossing" width="100%">
+<img src="docs/media/gallery.gif" alt="Six looping painted scenes: rainy izakaya alley, last train platform, ramen stall under the tracks, rooftop garden with Tokyo Tower, konbini corner in the rain, rainy window desk" width="100%">
 
-<sub>Example clips: free stock footage from <a href="https://mixkit.co/free-stock-video/tokyo/">Mixkit</a> (Mixkit Free License). Drop clips like these into Lo-fi Night with <b>Add videos</b>.</sub>
+| | | |
+|---|---|---|
+| 🏮 **Rainy Izakaya Alley** | 🚃 **Last Train, Tsukimidai** | 🍜 **Ramen Stall Under the Tracks** |
+| 🌃 **Rooftop Garden, Tokyo Tower** | 🏪 **Konbini Corner in the Rain** | 🎧 **Rainy Window Desk** |
+
+Every scene is an original hand-painted-style illustration made for Lo-fi Night,
+with living rain, rippling reflections, flickering neon and drifting steam. All
+six are free to use under **CC0**, and they're ready the moment you open the app.
+
+### Add your own
 
 Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look great:
 
@@ -74,9 +83,7 @@ Lo-fi Night works with any MP4/MOV you have the rights to use. Clips that look g
 - ⛩️ Torii gates and sakura under the moon
 - 🐈 A lone cat wandering wet pavement
 
-Three original CC0 starter scenes ship with the app (*Midnight Kissaten*,
-*Last Train Home*, *Rain at the Window*), so it works out of the box. You can
-remove any scene from the library at any time.
+You can remove any scene, including the included ones, from the library at any time.
 
 <details>
 <summary><b>📸 See the app</b></summary>
@@ -124,11 +131,8 @@ of starting a new process with the requested arguments.
   open "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app"
   ```
 
-- Regenerate the starter scenes with system frameworks only:
-  ```sh
-  swiftc scripts/GenerateStarterPack.swift -o build/generate-starter
-  build/generate-starter Resources/StarterPack
-  ```
+- Starter scenes: painted keyframes, prompts and the procedural animator live in
+  `scripts/starter-pack/` (`generate-alley.sh`, `generate-scenes.sh`, `animate-scenes.cpp`).
 - Integration tests and preview rendering run in isolated temporary libraries:
   ```sh
   "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app/Contents/MacOS/Lo-fi Night" --integration-test
@@ -153,9 +157,8 @@ Ideas and PRs are welcome. Open an issue!
 Starter video and poster assets are released under **CC0 1.0** (see
 `Resources/StarterPack/LICENSE.txt`). The app source code is © its author, and
 no redistribution license has been granted yet. Imported videos belong to their
-respective creators. The README preview GIFs (`docs/media/`) are made from
-[Mixkit](https://mixkit.co) free stock footage under the Mixkit Free License;
-no third-party footage is bundled in the app.
+respective creators. The README preview GIFs (`docs/media/`) are made from the
+CC0 starter scenes; no third-party footage is bundled in the app or repository.
 
 <div align="center">
 
