@@ -13,7 +13,7 @@
 
 [![Download for Mac](https://img.shields.io/badge/⬇_Download-for_Mac-5eead4?style=for-the-badge&labelColor=0b0d16)](https://github.com/babushkai/lofi-night/releases/latest)
 
-**If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
+**If this makes your desktop a little calmer, please ⭐ star the repo.**
 
 <img src="docs/media/hero.gif" alt="Painted Tokyo-night scenes that ship with Lo-fi Night: a rainy izakaya alley, the last train, a snowy shrine, a sakura canal and a ramen stall" width="100%">
 
@@ -144,15 +144,6 @@ of starting a new process with the requested arguments.
 - The development DMG in `dist/` is ad-hoc signed and **not notarized**. Never disable Gatekeeper to distribute it.
 
 </details>
-
-## 🗺️ Roadmap
-
-- [ ] Notarized download (no Xcode required)
-- [ ] Themed playlists (Tokyo Night, Cozy Rooms, Nature)
-- [ ] Time-of-day aware scenes
-- [ ] Optional ambient rain / lo-fi audio
-
-Ideas and PRs are welcome. Open an issue!
 
 ## 📜 License
 
