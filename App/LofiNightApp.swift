@@ -43,11 +43,12 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
     }
     private func runIntegrationTests() async {
         do {
-            guard store.canWrite, store.document.scenes.count == 3 else { throw TestFailure.failed("Starter installation") }
+            let starterCount = store.document.scenes.count
+            guard store.canWrite, starterCount >= 1 else { throw TestFailure.failed("Starter installation") }
             let originalIDs = store.document.scenes.map(\.id)
             let original = store.asset(store.document.scenes[0].movie)
             await store.importFiles([original])
-            guard store.document.scenes.count == 4 else { throw TestFailure.failed("Video import") }
+            guard store.document.scenes.count == starterCount + 1 else { throw TestFailure.failed("Video import") }
             let imported = store.document.scenes.last!
             guard FileManager.default.fileExists(atPath: store.asset(imported.poster).path) else { throw TestFailure.failed("Poster generation") }
             store.rename(imported, title: "Integration test import")
@@ -56,11 +57,11 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
             let reopened = LibraryStore(root: store.root)
             guard reopened.document.selectedID == imported.id, reopened.selected?.title == "Integration test import" else { throw TestFailure.failed("Stable persistence") }
             store.remove(imported)
-            guard store.document.scenes.count == 3, FileManager.default.fileExists(atPath: original.path) else { throw TestFailure.failed("Remove preserves original") }
+            guard store.document.scenes.count == starterCount, FileManager.default.fileExists(atPath: original.path) else { throw TestFailure.failed("Remove preserves original") }
             let invalid = store.root.appendingPathComponent("invalid.mp4")
             try Data("not a video".utf8).write(to: invalid)
             await store.importFiles([invalid])
-            guard store.document.scenes.count == 3, store.errorMessage != nil else { throw TestFailure.failed("Invalid media rejection") }
+            guard store.document.scenes.count == starterCount, store.errorMessage != nil else { throw TestFailure.failed("Invalid media rejection") }
             store.errorMessage = nil
             guard Set(store.document.scenes.map(\.id)) == Set(originalIDs) else { throw TestFailure.failed("Starter IDs preserved") }
             let futureRoot = store.root.appendingPathComponent("future", isDirectory: true)

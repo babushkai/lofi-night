@@ -11,6 +11,8 @@
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI_%2B_AVFoundation-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![No tracking](https://img.shields.io/badge/tracking-zero-a78bfa?style=for-the-badge)
 
+[![Download for Mac](https://img.shields.io/badge/⬇_Download-for_Mac-5eead4?style=for-the-badge&labelColor=0b0d16)](https://github.com/babushkai/lofi-night/releases/latest)
+
 **If this makes your desktop a little calmer, please ⭐ star the repo. It really helps.**
 
 <img src="docs/media/hero.gif" alt="Rainy Tokyo night scenes cross-fading: neon streets, an izakaya alley, Shibuya crossing, paper lanterns" width="100%">
@@ -36,24 +38,24 @@ out of the way the moment you need your Mac's full power.
 | ↩️ **Leaves no trace** | Quit, and your previous wallpaper is restored. No admin password, no system hacks. |
 | 🎛️ **Menu-bar control** | Next wallpaper, pause animations and restore, all one click from the 🌙 icon. |
 
-## 🚀 Get started in 60 seconds
+## ⬇️ Download
 
-```sh
-git clone https://github.com/babushkai/lofi-night.git
-cd lofi-night
-scripts/build.sh development
-open "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app"
-```
+<div align="center">
 
-Needs **Xcode 16+**, **macOS 14+** and an **Apple silicon** Mac. There are no
-third-party dependencies: the shared logic lives in the local `Packages/LofiCore`
-Swift package.
+### [**Download Lo-fi Night for Mac**](https://github.com/babushkai/lofi-night/releases/latest)
 
-Then:
+macOS 14 Sonoma or later · Apple silicon (M1–M4) · free
 
-1. Click **Add videos** and pick your favourite lo-fi / city-night clips.
-2. Press **Apply to desktop**.
-3. Put on some beats. ☕
+</div>
+
+1. Open the downloaded **`.dmg`** and drag **Lo-fi Night** into **Applications**.
+2. Open Lo-fi Night from Applications. Because this preview isn't notarized by
+   Apple yet, macOS will say it can't verify the app. Click **Done**.
+3. Go to **System Settings → Privacy & Security**, scroll down and click
+   **Open Anyway** next to *Lo-fi Night*. You only need to do this once.
+4. A 🌙 appears in your menu bar. Pick a scene, press **Apply to desktop**, and put on some beats. ☕
+
+Want your own clips? Click **Add videos** and choose any MP4 or MOV.
 
 > 💡 **Tip:** short 8–30 second seamless loops at 1080p look best and barely
 > touch the CPU.
@@ -113,6 +115,14 @@ of starting a new process with the requested arguments.
 
 <details>
 <summary><b>Developer notes</b></summary>
+
+- Build from source (Xcode 16+, no third-party dependencies):
+  ```sh
+  git clone https://github.com/babushkai/lofi-night.git
+  cd lofi-night
+  scripts/build.sh development
+  open "build/Lo-fi Night.xcarchive/Products/Applications/Lo-fi Night.app"
+  ```
 
 - Regenerate the starter scenes with system frameworks only:
   ```sh
